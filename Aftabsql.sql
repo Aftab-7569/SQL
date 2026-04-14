@@ -1,70 +1,34 @@
-show databases;
-create database aftabsql;
-show databases;
-create table aftabsql(
-author_id int primary key,
-first_name varchar (100),
-last_name varchar (100),
-birth_year int,
-nationality varchar (100));
-use aftabsql;
-select*from authors;
-insert into authors (author_id, first_name,last_name,birth_year,nationality)
-values(101,'affuuu','shah',2008,'indian');
-insert into authors  (author_id, first_name,last_name,birth_year,nationality)
-values(102,'altaf','khan',2005,'indian');
-insert into authors  (author_id, first_name,last_name,birth_year,nationality)
-values(103,'ashvin','kanojiya',2002,'indian');
-insert into authors (author_id, first_name,last_name,birth_year,nationality)
-values(104,'raj','gupta',2015,'indian');
-insert into authors (author_id, first_name,last_name,birth_year,nationality)
-values(105,'aalam','hasmullah',2003,'indian');
--- date 26 march 2026
--- update query
--- delete
--- like
--- top
--- order by
+Create database Books;
+use Books;
 
-use classicmodels;
-show tables;
-select *from customers where
-customernumber = 114;
+Create table Authors (
+Author_Id int, 
+First_Name varchar (30),
+Last_Name varchar (30),
+Birth_Year int, 
+Nationality varchar (30));
 
+select * from Authors;
+Insert into Authors (Author_Id, First_Name, Last_Name, Birth_Year, Nationality)
+values
+(1, 'aftab', 'shah', 1946, 'London'),
+(2, 'Raj', 'Gupta', 1965, 'British'),
+(3, 'ashvin', 'kanojiya', 1985, 'India');
 
-update customer
-set creditlimit = 5248952
-where customernumber = 114;
+-- Q2
 
+Create Table Books (
+Book_Id int primary key,
+Title Varchar (30),
+Author_Id int, 
+Publication_Year int, 
+Genre Varchar (30),
+Price decimal (18,2) Check (price > 0),
+Stock int, 
+Foreign key (Author_Id) References Authors(Author_Id)
+);
 
--- delete
-delete from employees
-where employeesid = 119;
+show tables ;
+    
 
-select* from employees
-
--- 28 march 2026
--- group by
--- distinct keyword
-
--- group by
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+select * from Books;
