@@ -47,6 +47,9 @@ select* from employees
 -- group by
 -- distinct keyword
 
+-- group by
+
+ 
 
 
 
